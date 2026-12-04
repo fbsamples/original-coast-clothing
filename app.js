@@ -143,7 +143,7 @@ app.post("/webhook", (req, res) => {
                 .finally(() => {
                   console.log("locale: " + user.locale);
                   users[senderPsid] = user;
-                  i18n.setLocale("en_US");
+                  i18n.setLocale(user.locale || config.defaultLocale);
                   console.log(
                     "New Profile PSID:",
                     senderPsid,
@@ -186,7 +186,7 @@ app.post("/webhook", (req, res) => {
 function setDefaultUser(id) {
   let user = new User(id);
   users[id] = user;
-  i18n.setLocale("en_US");
+  i18n.setLocale(config.defaultLocale);
 }
 
 function isGuestUser(webhookEvent) {
@@ -278,7 +278,7 @@ function verifyRequestSignature(req, res, buf) {
   var signature = req.headers["x-hub-signature"];
 
   if (!signature) {
-    throw new Error("Couldn't find \"x-hub-signature\" in headers.");
+    throw new Error('Couldn\'t find "x-hub-signature" in headers.');
   } else {
     var elements = signature.split("=");
     var signatureHash = elements[1];

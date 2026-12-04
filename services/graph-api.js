@@ -137,10 +137,17 @@ module.exports = class GraphApi {
   }
 
   static async getUserProfile(senderIgsid) {
+    // gender, locale and timezone need advanced User Profile access, so only
+    // request them when the deployment says it has that access. Apps without
+    // it still get first_name and last_name instead of a failed call.
+    let profileFields = ["first_name", "last_name"];
+    if (config.hasExtraUserFieldAccess) {
+      profileFields.push("gender", "locale", "timezone");
+    }
     let url = new URL(`${config.apiUrl}/${senderIgsid}`);
     url.search = new URLSearchParams({
       access_token: config.pageAccesToken,
-      fields: "first_name, last_name, gender, locale, timezone"
+      fields: profileFields.join(", ")
     });
     let response = await fetch(url);
     if (response.ok) {

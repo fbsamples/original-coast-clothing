@@ -45,6 +45,17 @@ module.exports = {
   // Persona IDs
   personas: {},
 
+  // Optional: advanced User Profile field access (gender, locale, timezone).
+  // Only the exact string "true" enables the extra fields.
+  get hasExtraUserFieldAccess() {
+    return process.env.HAS_EXTRA_USER_FIELD_ACCESS === "true";
+  },
+
+  // Optional: default locale used when the user profile carries none.
+  get defaultLocale() {
+    return process.env.DEFAULT_LOCALE || "en_US";
+  },
+
   // Preferred port (default to 3000)
   port: process.env.PORT || 3000,
 
