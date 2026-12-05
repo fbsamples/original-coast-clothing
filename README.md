@@ -8,6 +8,12 @@ Original Coast Clothing (OC) is a fictional clothing brand created to showcase k
 
 See the [Developer Documentations on this experience](https://developers.facebook.com/docs/messenger-platform/getting-started/sample-apps/original-coast-clothing).
 
+## Testing the shopping webview
+
+Open the sample conversation in the Messenger mobile app or at [facebook.com/messages](https://www.facebook.com/messages/) on a computer. The standalone `messenger.com` website is no longer a test target. Webview features can vary by client, so also test in the mobile app if the shop does not load on desktop.
+
+For your own deployment, first open the `SHOP_URL` from `.env` directly in a browser to check that it loads over HTTPS. Then confirm that its domain is in your Page's Messenger Profile allowlist before testing the **Shop** menu item. The `/profile` setup below submits the sample's allowlist.
+
 # Setting up your Messenger App
 
 ## Requirements
