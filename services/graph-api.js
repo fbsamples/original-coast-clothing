@@ -15,6 +15,61 @@ const config = require("./config"),
   fetch = require("node-fetch"),
   { URL, URLSearchParams } = require("url");
 
+const SUBSCRIPTION_TIMEOUT_MS = 10000;
+
+function logSubscriptionFailure(operation, category, response, graphError) {
+  const details = [],
+    status = response && response.status;
+  if (Number.isInteger(status) && status >= 100 && status <= 599) {
+    details.push(`HTTP ${status}`);
+  }
+  if (graphError && Number.isSafeInteger(graphError.code)) {
+    details.push(`code ${graphError.code}`);
+  }
+  if (graphError && Number.isSafeInteger(graphError.error_subcode)) {
+    details.push(`subcode ${graphError.error_subcode}`);
+  }
+  const suffix = details.length ? ` (${details.join(", ")})` : "";
+  console.error(`Unable to confirm ${operation}: ${category}${suffix}.`);
+}
+
+async function confirmSubscription(url, options, operation) {
+  const signal = AbortSignal.timeout(SUBSCRIPTION_TIMEOUT_MS);
+  let response, result;
+  try {
+    response = await fetch(url, { ...options, signal });
+    result = await response.json();
+  } catch (error) {
+    let category = "transport failure";
+    if (signal.aborted) {
+      category = "deadline exceeded";
+    } else if (
+      response &&
+      error &&
+      (error instanceof SyntaxError || error.type === "invalid-json")
+    ) {
+      category = "invalid JSON";
+    }
+    logSubscriptionFailure(operation, category, response);
+    return false;
+  }
+
+  const graphError = result && result.error;
+  if (response.ok && result && result.success === true && !graphError) {
+    return true;
+  }
+  if (graphError) {
+    logSubscriptionFailure(operation, "Graph error", response, graphError);
+  } else {
+    logSubscriptionFailure(
+      operation,
+      response.ok ? "unconfirmed result" : "HTTP failure",
+      response
+    );
+  }
+  return false;
+}
+
 module.exports = class GraphApi {
   static async callSendApi(requestBody) {
     let url = new URL(`${config.apiUrl}/me/messages`);
@@ -64,10 +119,6 @@ module.exports = class GraphApi {
     // You can use the Graph API's /{app-id}/subscriptions edge to configure and
     // manage your app's Webhooks product
     // https://developers.facebook.com/docs/graph-api/webhooks/subscriptions-edge
-    console.log(
-      `Setting app ${config.appId} callback url to ${config.webhookUrl}`
-    );
-
     let fields =
       "messages, messaging_postbacks, messaging_optins, " +
       "message_deliveries, messaging_referrals";
@@ -75,8 +126,6 @@ module.exports = class GraphApi {
     if (customFields !== undefined) {
       fields = fields + ", " + customFields;
     }
-
-    console.log({ fields });
 
     let url = new URL(`${config.apiUrl}/${config.appId}/subscriptions`);
     url.search = new URLSearchParams({
@@ -87,18 +136,14 @@ module.exports = class GraphApi {
       fields: fields,
       include_values: "true"
     });
-    let response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" }
-    });
-    if (response.ok) {
-      console.log(`Request sent.`);
-    } else {
-      console.error(
-        `Unable to callSubscriptionsAPI: ${response.statusText}`,
-        await response.json()
-      );
-    }
+    return confirmSubscription(
+      url,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" }
+      },
+      "the app webhook subscription"
+    );
   }
 
   static async callSubscribedApps(customFields) {
@@ -106,8 +151,6 @@ module.exports = class GraphApi {
     // You can use the Graph API's /{page-id}/subscribed_apps edge to configure
     // and manage your pages subscriptions
     // https://developers.facebook.com/docs/graph-api/reference/page/subscribed_apps
-    console.log(`Subscribing app ${config.appId} to page ${config.pageId}`);
-
     let fields =
       "messages, messaging_postbacks, messaging_optins, " +
       "message_deliveries, messaging_referrals";
@@ -116,24 +159,16 @@ module.exports = class GraphApi {
       fields = fields + ", " + customFields;
     }
 
-    console.log({ fields });
-
     let url = new URL(`${config.apiUrl}/${config.pageId}/subscribed_apps`);
     url.search = new URLSearchParams({
       access_token: config.pageAccesToken,
       subscribed_fields: fields
     });
-    let response = await fetch(url, {
-      method: "POST"
-    });
-    if (response.ok) {
-      console.log(`Request sent.`);
-    } else {
-      console.error(
-        `Unable to callSubscribedApps: ${response.statusText}`,
-        await response.json()
-      );
-    }
+    return confirmSubscription(
+      url,
+      { method: "POST" },
+      "the Page webhook subscription"
+    );
   }
 
   static async getUserProfile(senderIgsid) {

@@ -207,12 +207,17 @@ function receiveAndReturn(user, webhookEvent, isUserRef) {
 }
 
 // Set up your App's Messenger Profile
-app.get("/profile", (req, res) => {
+app.get("/profile", (req, res, next) => setUpProfile(req, res).catch(next));
+
+async function setUpProfile(req, res) {
   let token = req.query["verify_token"];
   let mode = req.query["mode"];
+  const webhookNotConfirmed =
+    "<p>Webhook setup was not confirmed. Check the server logs.</p>";
 
   if (!config.webhookUrl.startsWith("https://")) {
     res.status(200).send("ERROR - Need a proper API_URL in the .env file");
+    return;
   }
   var Profile = require("./services/profile.js");
   Profile = new Profile();
@@ -221,9 +226,11 @@ app.get("/profile", (req, res) => {
   if (mode && token) {
     if (token === config.verifyToken) {
       if (mode == "webhook" || mode == "all") {
-        Profile.setWebhook();
+        const confirmed = await Profile.setWebhook();
         res.write(
-          `<p>&#9989; Set app ${config.appId} call to ${config.webhookUrl}</p>`
+          confirmed
+            ? `<p>&#9989; Set app ${config.appId} call to ${config.webhookUrl}</p>`
+            : webhookNotConfirmed
         );
       }
       if (mode == "profile" || mode == "all") {
@@ -259,8 +266,12 @@ app.get("/profile", (req, res) => {
         );
       }
       if (mode == "private-reply") {
-        Profile.setPageFeedWebhook();
-        res.write(`<p>&#9989; Set Page Feed Webhook for Private Replies.</p>`);
+        const confirmed = await Profile.setPageFeedWebhook();
+        res.write(
+          confirmed
+            ? "<p>&#9989; Set Page Feed Webhook for Private Replies.</p>"
+            : webhookNotConfirmed
+        );
       }
       res.status(200).end();
     } else {
@@ -271,7 +282,7 @@ app.get("/profile", (req, res) => {
     // Returns a '404 Not Found' if mode or token are missing
     res.sendStatus(404);
   }
-});
+}
 
 // Verify that the callback came from Facebook.
 function verifyRequestSignature(req, res, buf) {

@@ -17,14 +17,29 @@ const GraphApi = require("./graph-api"),
   locales = i18n.getLocales();
 
 module.exports = class Profile {
-  setWebhook() {
-    GraphApi.callSubscriptionsAPI();
-    GraphApi.callSubscribedApps();
+  async setWebhook(customFields) {
+    const results = await Promise.allSettled([
+      GraphApi.callSubscriptionsAPI(customFields),
+      GraphApi.callSubscribedApps(customFields)
+    ]);
+    const [appResult, pageResult] = results;
+    if (appResult.status === "rejected") {
+      console.error(
+        "Unable to confirm the app webhook subscription: unexpected preparation failure."
+      );
+    }
+    if (pageResult.status === "rejected") {
+      console.error(
+        "Unable to confirm the Page webhook subscription: unexpected preparation failure."
+      );
+    }
+    return results.every(
+      (result) => result.status === "fulfilled" && result.value === true
+    );
   }
 
   setPageFeedWebhook() {
-    GraphApi.callSubscriptionsAPI("feed");
-    GraphApi.callSubscribedApps("feed");
+    return this.setWebhook("feed");
   }
 
   setThread() {
