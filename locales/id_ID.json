@@ -44,13 +44,12 @@
     "show": "Tampilan lain"
   },
   "order": {
-    "prompt": "Kami akan membantu Anda dengan senang hati. Pilih di antara yang berikut",
-    "search": "Telusuri berdasarkan jumlah pesanan",
-    "account": "Tautkan Akun saya",
-    "dialog": "Dialog penautan akun",
-    "searching": "Mencari pesanan terakhir...",
-    "number": "Tentu, tuliskan jumlah pesanan",
-    "status": "Pesanan Anda dalam perjalanan, perkiraan tiba dalam 3 hari."
+    "prompt": "Demo status pesanan. Pilih salah satu opsi.",
+    "search": "Coba nomor demo",
+    "account": "Demo penautan akun",
+    "dialog": "Ini hanya demo. Tidak ada akun yang ditautkan atau pesanan yang dicari.",
+    "number": "Coba nomor contoh 12345. Jangan masukkan nomor pesanan asli.",
+    "status": "Contoh status: Dalam perjalanan"
   },
   "care": {
     "prompt": "Untuk menghubungkan Anda dengan tim yang tepat, bisa jelaskan masalah Anda?",

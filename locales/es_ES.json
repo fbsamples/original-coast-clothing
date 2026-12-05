@@ -44,13 +44,12 @@
     "show": "Otro conjunto"
   },
   "order": {
-    "prompt": "Estaremos encantados de ayudarte. Selecciona una de las siguientes opciones",
-    "search": "Buscar por número del pedido",
-    "account": "Vincular mi cuenta",
-    "dialog": "Cuadro de diálogo de vinculación de cuentas",
-    "searching": "Buscando tu último pedido...",
-    "number": "Por supuesto, escribe el número del pedido",
-    "status": "Tu pedido está en camino, cuenta con recibirlo en tres días."
+    "prompt": "Demostración del estado de un pedido. Elige una opción.",
+    "search": "Probar con un número",
+    "account": "Demo de vinculación",
+    "dialog": "Esto es una demostración. No se ha vinculado ninguna cuenta ni se han consultado pedidos.",
+    "number": "Prueba el número de ejemplo 12345. No introduzcas un número de pedido real.",
+    "status": "Estado de ejemplo: En camino"
   },
   "care": {
     "prompt": "Para ponerte en contacto con el equipo adecuado, dime de qué se trata.",

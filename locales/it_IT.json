@@ -44,13 +44,12 @@
     "show": "Un altro look"
   },
   "order": {
-    "prompt": "Saremo lieti di aiutarti. Seleziona una delle opzioni seguenti",
-    "search": "Cerca per numero di ordine",
-    "account": "Collega il mio account",
-    "dialog": "Finestra di dialogo per il collegamento dell'account",
-    "searching": "Stiamo cercando il tuo ultimo ordine...",
-    "number": "Certo, scrivi il numero dell'ordine",
-    "status": "Il tuo ordine è stato spedito, lo riceverai tra 3 giorni."
+    "prompt": "Demo sullo stato dell’ordine. Scegli un’opzione.",
+    "search": "Prova un numero demo",
+    "account": "Demo collega account",
+    "dialog": "Questa è una demo. Non è stato collegato alcun account né cercato alcun ordine.",
+    "number": "Prova il numero di esempio 12345. Non inserire un numero d’ordine reale.",
+    "status": "Esempio di stato: In transito"
   },
   "care": {
     "prompt": "Affinché io possa connetterti con il giusto team, potresti precisare di cosa si tratta?",

@@ -44,13 +44,12 @@
     "show": "Outro look"
   },
   "order": {
-    "prompt": "Será um prazer ajudar você. Selecione um dos seguintes",
-    "search": "Pesquise pelo número do pedido",
-    "account": "Vincular minha conta",
-    "dialog": "Diálogo da vinculação da conta",
-    "searching": "Buscando seu último pedido...",
-    "number": "Claro, escreva o número do pedido",
-    "status": "Seu pedido está a caminho. Você deve recebê-lo em três dias."
+    "prompt": "Demonstração do status de um pedido. Escolha uma opção.",
+    "search": "Testar número demo",
+    "account": "Demo de vinculação",
+    "dialog": "Isto é uma demonstração. Nenhuma conta foi vinculada e nenhum pedido foi consultado.",
+    "number": "Teste com o número de exemplo 12345. Não informe um número de pedido real.",
+    "status": "Exemplo de status: Em trânsito"
   },
   "care": {
     "prompt": "Para colocar você em contato com a equipe correta, informe qual é o assunto.",

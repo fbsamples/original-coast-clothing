@@ -14,6 +14,22 @@ Open the sample conversation in the Messenger mobile app or at [facebook.com/mes
 
 For your own deployment, first open the `SHOP_URL` from `.env` directly in a browser to check that it loads over HTTPS. Then confirm that its domain is in your Page's Messenger Profile allowlist before testing the **Shop** menu item. The `/profile` setup below submits the sample's allowlist.
 
+## Order updates are a demo
+
+The order menu shows a simulated account-linking flow and an order-number demo.
+Neither links an account, signs you in, nor looks up orders. Use the example
+number shown in the bot rather than sending a real order number. Both paths
+show the same sample status.
+
+For real [Messenger account linking](https://developers.facebook.com/documentation/business-messaging/messenger-platform/identity/account-linking/),
+your business must provide its own HTTPS login callback and authentication
+flow. Messenger's built-in flow starts from a Log In button (`account_link`)
+in the iOS or Android app, not a text quick reply. It requires a Page's
+Messenger Profile `account_linking_url` and the `messaging_account_linking`
+webhook. Your backend associates the sender's Page-scoped ID with the
+authenticated business account and authorizes access to orders from your own
+order system. The sample's `/profile` setup does not configure account linking.
+
 # Setting up your Messenger App
 
 ## Requirements

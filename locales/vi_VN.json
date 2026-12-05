@@ -44,13 +44,12 @@
     "show": "Bộ khác"
   },
   "order": {
-    "prompt": "Chúng tôi luôn sẵn lòng hỗ trợ bạn. Chọn trong số tùy chọn sau",
-    "search": "Tìm kiếm theo số đơn đặt hàng",
-    "account": "Liên kết tài khoản của tôi",
-    "dialog": "Hộp thoại liên kết tài khoản",
-    "searching": "Đang tìm kiếm đơn đặt hàng gần đây nhất...",
-    "number": "Chắc chắn rồi, vui lòng viết số đơn đặt hàng",
-    "status": "Đơn đặt hàng của bạn đang trên đường vận chuyển. 3 ngày nữa là bạn nhận được hàng."
+    "prompt": "Bản minh họa trạng thái đơn hàng. Hãy chọn một tùy chọn.",
+    "search": "Thử mã mẫu",
+    "account": "Mẫu liên kết TK",
+    "dialog": "Đây là bản minh họa. Không có tài khoản nào được liên kết và không có đơn hàng nào được tra cứu.",
+    "number": "Hãy thử mã mẫu 12345. Không nhập mã đơn hàng thật.",
+    "status": "Trạng thái mẫu: Đang vận chuyển"
   },
   "care": {
     "prompt": "Để kết nối với đội ngũ phù hợp, vui lòng cho tôi biết bạn cần giúp gì.",

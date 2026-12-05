@@ -51,7 +51,6 @@ module.exports = class Order {
       case "LINK_ORDER":
         response = [
           Response.genText(i18n.__("order.dialog")),
-          Response.genText(i18n.__("order.searching")),
           Response.genImageTemplate(
             `${config.appUrl}/order.png`,
             i18n.__("order.status")

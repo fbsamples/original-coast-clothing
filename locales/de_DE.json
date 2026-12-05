@@ -44,13 +44,12 @@
     "show": "Anderer Look"
   },
   "order": {
-    "prompt": "Wir helfen dir gerne weiter. Triff eine Auswahl:",
-    "search": "Nach Bestellnummer suchen",
-    "account": "Mein Konto verknüpfen",
-    "dialog": "Dialog zur Kontoverknüpfung",
-    "searching": "Deine letzte Bestellung wird gesucht ...",
-    "number": "Gerne, bitte gib deine Bestellnummer ein",
-    "status": "Deine Bestellung ist unterwegs und wird voraussichtlich innerhalb der nächsten drei Tage bei dir eintreffen."
+    "prompt": "Demo zum Bestellstatus. Wähle eine Option.",
+    "search": "Testnummer eingeben",
+    "account": "Demo: Konto koppeln",
+    "dialog": "Dies ist eine Demo. Es wurde kein Konto verknüpft und keine Bestellung abgefragt.",
+    "number": "Probiere die Beispielnummer 12345 aus. Gib keine echte Bestellnummer ein.",
+    "status": "Beispielstatus: Unterwegs"
   },
   "care": {
     "prompt": "Bitte verrate mir, um was es geht, damit ich dich mit dem richtigen Mitarbeiter verbinden kann.",

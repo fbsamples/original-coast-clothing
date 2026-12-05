@@ -45,13 +45,12 @@
     "show": "Inny styl"
   },
   "order": {
-    "prompt": "Z przyjemnością udzielimy Ci pomocy. Wybierz jedną z opcji",
-    "search": "Wyszukaj według numeru zamówienia",
-    "account": "Powiąż moje konto",
-    "dialog": "Okno dialogowe łączenia konta",
-    "searching": "Wyszukiwanie Twojego ostatniego zamówienia…",
-    "number": "Podaj numer zamówienia",
-    "status": "Twoje zamówienie jest w drodze, powinno dotrzeć do Ciebie w ciągu 3 dni."
+    "prompt": "Przykład statusu zamówienia. Wybierz opcję.",
+    "search": "Wypróbuj numer demo",
+    "account": "Demo łączenia konta",
+    "dialog": "To wersja demonstracyjna. Nie połączono żadnego konta ani nie wyszukano zamówień.",
+    "number": "Wypróbuj przykładowy numer 12345. Nie wpisuj prawdziwego numeru zamówienia.",
+    "status": "Przykładowy status: W drodze"
   },
   "care": {
     "prompt": "Opisz sprawę, abyśmy mogli połączyć Cię z odpowiednim zespołem.",

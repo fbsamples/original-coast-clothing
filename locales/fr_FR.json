@@ -44,13 +44,12 @@
     "show": "Autre look"
   },
   "order": {
-    "prompt": "Nous sommes ravis de pouvoir vous aider. Sélectionnez parmi les éléments suivants",
-    "search": "Rechercher par numéro de commande",
-    "account": "Associer à mon Compte",
-    "dialog": "Fenêtre d’association de compte",
-    "searching": "Recherche de votre dernière commande en cours...",
-    "number": "Bien sûr, veuillez indiquer le numéro de commande",
-    "status": "Votre commande est en route, vous la recevrez d’ici 3 jours."
+    "prompt": "Démo du suivi de commande. Choisissez une option.",
+    "search": "Tester un numéro",
+    "account": "Démo de liaison",
+    "dialog": "Ceci est une démo. Aucun compte n’a été associé et aucune commande n’a été recherchée.",
+    "number": "Essayez le numéro 12345. Ne saisissez pas de vrai numéro de commande.",
+    "status": "Exemple de statut : En cours de livraison"
   },
   "care": {
     "prompt": "Pour vous mettre en relation avec la bonne équipe, veuillez m’indiquer de quoi il s’agit.",

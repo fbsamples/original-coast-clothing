@@ -46,13 +46,12 @@
     "productLaunchTitle":"New Product Launches"
   },
   "order": {
-    "prompt": "We'll be happy to help you. Select from the following",
-    "search": "Search by order number",
-    "account": "Link my Account",
-    "dialog": "Account linking dialog",
-    "searching": "Searching for your last order...",
-    "number": "Sure, please write the order number",
-    "status": "Your order is on it’s way, expect to have it in 3 days."
+    "prompt": "Order status demo. Choose an option.",
+    "search": "Try a demo number",
+    "account": "Account link demo",
+    "dialog": "This is a demo. No account was linked and no orders were looked up.",
+    "number": "Try the sample number 12345. Do not enter a real order number.",
+    "status": "Sample status: In transit"
   },
   "care": {
     "prompt": "To connect you with the right team please let me know what this is about?",
