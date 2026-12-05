@@ -97,7 +97,10 @@ module.exports = class Receive {
       response = Order.handlePayload("ORDER_NUMBER");
     } else if (message.includes("#")) {
       response = Survey.handlePayload("CSAT_SUGGESTION");
-    } else if (message.includes(i18n.__("care.help").toLocaleLowerCase())) {
+    } else if (
+      message.includes(i18n.__("care.help").toLocaleLowerCase()) ||
+      (message !== "" && hasCustomerCareIntent(event.message.nlpv2))
+    ) {
       let care = new Care(this.user, this.webhookEvent);
       response = care.handlePayload("CARE_HELP");
     } else {
@@ -432,3 +435,32 @@ module.exports = class Receive {
     }
   }
 };
+
+function hasCustomerCareIntent(nlp) {
+  const configuredName = config.customerCareIntent;
+  if (!configuredName || !nlp || !Array.isArray(nlp.intents)) {
+    return false;
+  }
+
+  let bestName;
+  let bestConfidence = 0;
+  for (const intent of nlp.intents) {
+    const { name, confidence } = intent || {};
+    if (
+      typeof name !== "string" ||
+      !name ||
+      !Number.isFinite(confidence) ||
+      confidence < 0.9 ||
+      confidence > 1
+    ) {
+      continue;
+    }
+    if (confidence > bestConfidence) {
+      bestName = name;
+      bestConfidence = confidence;
+    } else if (confidence === bestConfidence && name !== bestName) {
+      bestName = undefined;
+    }
+  }
+  return bestName === configuredName;
+}

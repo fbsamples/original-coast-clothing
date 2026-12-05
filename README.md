@@ -202,6 +202,30 @@ docker run --rm --env-file .env -p 127.0.0.1:3000:3000 original-coast-clothing
 
 Open [http://localhost:3000](http://localhost:3000) to check that the app is running. To receive Messenger webhooks, put the container behind an HTTPS reverse proxy or tunnel, set `APP_URL` to its public HTTPS base URL (without a trailing slash), and follow the webhook setup steps above.
 
+## Route customer support requests with Built-in NLP (optional)
+
+1. In your Wit.ai app, train a customer support intent (for example,
+   `customer_support`) with requests such as “I was charged twice.”
+2. In the Meta App Dashboard under Messenger settings, select the Page your
+   app subscribes to, enable **Built-In NLP**, then choose **Custom Model**
+   and **Link to an Existing Wit App**. Link the trained app and use Built-in
+   NLP API version `20200513`, which returns intents. The [Page NLP Configs
+   reference](https://developers.facebook.com/docs/graph-api/reference/page/nlp_configs/)
+   also describes the Page configuration endpoint. Keep the Wit server access
+   token in platform setup; don't add it to the sample's `.env`.
+3. Set `CUSTOMER_CARE_INTENT=customer_support` in `.env`, using the exact
+   intent name from your model, and restart the sample.
+
+For otherwise unrecognized text, the bot opens the existing customer care menu
+when the highest-confidence intent in `message.nlpv2.intents` has that name and
+scores at least `0.90`. If different intents tie for first, the bot does not use
+NLP to route the message. The localized help keyword still works, including when
+NLP is missing or `CUSTOMER_CARE_INTENT` is unset. The opt-in does not configure
+or call Wit.ai from the sample.
+
+After installing dependencies, run `node --test test/customer-care-intent.test.js`
+for an offline example using synthetic webhooks.
+
 ## License
 
 Sample Messenger App Original Coast Clothing is BSD licensed, as found in the LICENSE file.

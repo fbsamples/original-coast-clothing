@@ -56,6 +56,11 @@ module.exports = {
     return process.env.DEFAULT_LOCALE || "en_US";
   },
 
+  // Optional: exact name of the custom Built-in NLP intent for customer care.
+  get customerCareIntent() {
+    return (process.env.CUSTOMER_CARE_INTENT || "").trim();
+  },
+
   // Preferred port (default to 3000)
   port: process.env.PORT || 3000,
 
