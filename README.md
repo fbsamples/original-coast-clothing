@@ -47,7 +47,7 @@ $ cd original-coast-clothing
 
 You will need:
 
-- [Node](https://nodejs.org/en/) 10.x or higher
+- [Node.js](https://nodejs.org/en/) 18 or newer, if running without Docker
 - Remote server service such as [Heroku](https://www.heroku.com/), a local tunneling service such as [ngrok](https://ngrok.com/), or your own webserver.
 
 # Usage
@@ -182,6 +182,19 @@ heroku logs --tail
 #### 6. Test that your app setup is successful
 
 Send a message to your page from Facebook or in Messenger. If your webhook receives an event, you have fully set up your app! Voilà!
+
+## Using Docker
+
+From the repository root, copy `.sample.env` to `.env` and fill in your app and page values. Leave `PORT=3000` for the example below. Pass `.env` at runtime, not at build time, and keep it and your application logs private.
+
+```bash
+cp .sample.env .env
+# Edit .env before running the container.
+docker build -t original-coast-clothing .
+docker run --rm --env-file .env -p 127.0.0.1:3000:3000 original-coast-clothing
+```
+
+Open [http://localhost:3000](http://localhost:3000) to check that the app is running. To receive Messenger webhooks, put the container behind an HTTPS reverse proxy or tunnel, set `APP_URL` to its public HTTPS base URL (without a trailing slash), and follow the webhook setup steps above.
 
 ## License
 

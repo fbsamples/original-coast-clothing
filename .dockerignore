@@ -1,0 +1,16 @@
+**
+!LICENSE
+!package.json
+!app.js
+!i18n.config.js
+!locales/
+!locales/**
+!public/
+!public/**
+!services/
+!services/**
+!views/
+!views/**
+**/.env*
+**/.npmrc
+**/node_modules
